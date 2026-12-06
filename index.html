@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Lector Legal: sube una ley, una gaceta o un código y obtén al instante títulos, capítulos, artículos y un buscador con el texto literal.">
+  <title>Lector Legal — Marco legal venezolano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23d8b46a'/%3E%3Cg fill='none' stroke='%2315130d' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M16 7v18M10 25h12M9 10h14'/%3E%3Cpath d='m9 10-3 7h6zM23 10l-3 7h6z'/%3E%3C/g%3E%3C/svg%3E">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem("ll-theme") === "light" ? "light" : "dark";
+    } catch (error) {}
+  </script>
+  <link rel="stylesheet" href="styles.css?v=1.4.3">
+</head>
+<body>
+  <a class="skip-link" href="#stage">Saltar al contenido</a>
+
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Biblioteca y estructura">
+      <a class="brand" href="#" data-action="tab" data-tab="indice" aria-label="Lector Legal, ir al índice">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3.5v17"/><path d="M6.5 20.5h11"/><path d="M4.5 6.5h15"/>
+            <path d="M4.5 6.5 1.8 13.2h5.4L4.5 6.5Z"/><path d="M19.5 6.5l-2.7 6.7h5.4l-2.7-6.7Z"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Lector Legal</strong>
+          <small>marco legal venezolano</small>
+        </span>
+      </a>
+
+      <button type="button" class="btn btn-primary btn-block" id="btn-open">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Cargar documento</span>
+      </button>
+
+      <nav class="side-nav" aria-label="Jerarquía normativa">
+        <button type="button" class="side-nav-btn" id="nav-hierarchy" data-action="open-hierarchy">
+          <span class="side-nav-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3 21 21H3L12 3Z"/><path d="M8 13h8M9.7 17h4.6"/></svg>
+          </span>
+          <span class="side-nav-copy">
+            <strong>Pirámide de Kelsen</strong>
+            <small>Cada archivo en su nivel</small>
+          </span>
+          <span class="side-count" id="hier-count">0</span>
+        </button>
+        <button type="button" class="side-nav-btn" id="nav-cases" data-action="open-cases">
+          <span class="side-nav-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5"/><path d="M3 12.5h18"/><path d="M10 12.5h4"/></svg>
+          </span>
+          <span class="side-nav-copy">
+            <strong>Análisis de casos</strong>
+            <small>Artículos a favor y en contra</small>
+          </span>
+          <span class="side-count" id="case-count">0</span>
+        </button>
+        <button type="button" class="side-nav-btn" id="nav-queries" data-action="open-queries">
+          <span class="side-nav-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/></svg>
+          </span>
+          <span class="side-nav-copy">
+            <strong>Consultas generales</strong>
+            <small>Un hecho, todos los artículos</small>
+          </span>
+          <span class="side-count" id="query-count">0</span>
+        </button>
+      </nav>
+
+      <section class="side-block side-library">
+        <header class="side-head">
+          <h2>Biblioteca</h2>
+          <span class="side-count" id="doc-count">0</span>
+        </header>
+        <ul class="doc-list" id="doc-list">
+          <li class="doc-empty">Aún no hay documentos.</li>
+        </ul>
+      </section>
+
+      <section class="side-block side-tree">
+        <header class="side-head">
+          <h2>Estructura</h2>
+        </header>
+        <div class="tree" id="tree">
+          <p class="side-empty">Carga un documento para ver su estructura.</p>
+        </div>
+      </section>
+
+      <footer class="side-foot">
+        <p class="privacy"><strong>100 % local.</strong> Tus documentos se quedan en este navegador; no se envían a ningún servidor.</p>
+        <p class="side-credit">Lector Legal v1.0</p>
+      </footer>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-btn" id="btn-menu" aria-label="Abrir menú" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+
+        <div class="topbar-doc">
+          <p class="topbar-title" id="topbar-title">Lector Legal</p>
+          <span class="topbar-meta" id="topbar-meta">Leyes, gacetas y códigos</span>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-quiet btn-sm top-hier" data-action="open-queries" aria-label="Consultas generales" title="Consultas generales">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/></svg>
+            <span class="top-hier-label">Consulta</span>
+          </button>
+          <button type="button" class="btn btn-quiet btn-sm top-hier" data-action="open-cases" aria-label="Análisis de casos" title="Análisis de casos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5"/><path d="M3 12.5h18"/><path d="M10 12.5h4"/></svg>
+            <span class="top-hier-label">Casos</span>
+          </button>
+          <button type="button" class="btn btn-quiet btn-sm top-hier" data-action="open-hierarchy" aria-label="Pirámide de Kelsen" title="Pirámide de Kelsen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3 21 21H3L12 3Z"/><path d="M8 13h8M9.7 17h4.6"/></svg>
+            <span class="top-hier-label">Pirámide</span>
+          </button>
+          <button type="button" class="btn btn-quiet btn-sm top-open" id="btn-open-top">Cargar</button>
+          <button type="button" class="icon-btn" id="btn-theme" aria-label="Cambiar tema"></button>
+        </div>
+      </header>
+
+      <div class="searchbar" id="searchbar-wrap" hidden>
+        <div class="searchbox">
+          <span class="search-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg>
+          </span>
+          <input type="search" id="q" placeholder="Busca un artículo: «25», «artículo 25 bis» o una palabra…" autocomplete="off" spellcheck="false" aria-label="Buscar en el documento">
+          <kbd>/</kbd>
+          <button type="button" class="search-clear" id="clear-search" aria-label="Limpiar búsqueda">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <label class="scope">
+          <span>Buscar en</span>
+          <select id="scope">
+            <option value="doc">Este documento</option>
+            <option value="all">Toda la biblioteca</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="stage" id="stage" tabindex="-1"></div>
+    </main>
+  </div>
+
+  <input type="file" id="file" hidden accept=".txt,.text,.md,.markdown,.pdf,.docx,.html,.htm,.png,.jpg,.jpeg,.webp,.bmp">
+
+  <dialog class="dialog" id="paste-dialog">
+    <form id="paste-form">
+      <header class="dialog-head">
+        <h2>Pegar texto</h2>
+        <p>Ideal cuando el PDF es un escaneo o cuando copias el texto desde otra aplicación.</p>
+      </header>
+      <label class="field">
+        <span>Título (opcional)</span>
+        <input type="text" id="paste-title" placeholder="Ej.: Ley Orgánica del Trabajo">
+      </label>
+      <label class="field">
+        <span>Texto del documento</span>
+        <textarea id="paste-text" rows="12" required placeholder="Pega aquí la ley, la gaceta o el código…"></textarea>
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-quiet" id="paste-cancel">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Analizar texto</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="ocr-dialog">
+    <div class="dialog-inner">
+      <header class="dialog-head">
+        <p class="eyebrow">Archivo escaneado</p>
+        <h2>Este documento necesita OCR</h2>
+        <p id="ocr-detail">El archivo no tiene texto seleccionable. El OCR intentará extraerlo para poder indexar los artículos.</p>
+      </header>
+      <ul class="ocr-points">
+        <li>La primera vez se descarga el idioma español (unos 15 MB).</li>
+        <li>Puede tardar varios minutos según el número de páginas.</li>
+        <li>Funciona mejor con escaneos nítidos, derechos y con buena resolución.</li>
+      </ul>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-quiet" id="ocr-skip" data-action="ocr-skip" hidden>Continuar sin OCR</button>
+        <button type="button" class="btn btn-quiet" data-action="ocr-cancel">Cancelar</button>
+        <button type="button" class="btn btn-primary" data-action="ocr-apply">Aplicar OCR</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="loading" id="loading" hidden>
+    <div class="loading-card" role="status" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <div class="loading-copy">
+        <p id="loading-text">Trabajando…</p>
+        <button type="button" class="btn btn-quiet btn-sm" id="loading-cancel" hidden>Cancelar OCR</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="parser.js?v=1.4.3"></script>
+  <script src="ejemplos/ley-demostracion.js?v=1.4.3"></script>
+  <script src="app.js?v=1.4.3"></script>
+</body>
+</html>
