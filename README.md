@@ -1,5 +1,7 @@
 # Lector Legal VE — leyes, gacetas y códigos
 
+**Demo en línea:** https://mhidalgoc.github.io/lector-legal/
+
 Página que convierte cualquier documento legal venezolano en un texto navegable:
 detecta **títulos, capítulos, secciones y artículos**, cuenta el total, arma el
 índice y ofrece un **buscador que muestra el artículo literal**.
@@ -9,8 +11,9 @@ guardan en el almacenamiento local del equipo.
 
 ## Cómo abrirla
 
-1. Abre `index.html` con doble clic, o
-2. sirve la carpeta en local (recomendado para PDF y Word):
+- **En línea:** https://mhidalgoc.github.io/lector-legal/
+- **En local:** abre `index.html` con doble clic, o sirve la carpeta (recomendado
+  para PDF y Word):
 
 ```powershell
 python -m http.server 4173 --bind 127.0.0.1
